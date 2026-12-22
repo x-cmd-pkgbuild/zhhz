@@ -1,0 +1,29 @@
+{
+  "1.0.0-dev": {
+    "darwin/arm64": {
+      "sha256": "19dbc40f6c71730abc1f0fbf211b0a2a3bcaf0ff51230579b276ff56ec5d6861",
+      "size": 978964,
+      "tree": "darwin.arm64.0"
+    },
+    "darwin/x64": {
+      "sha256": "9a883f9d18a5c94170fe9af74c269aeb8ac16ec5b368fc9919f60ce8e91ac583",
+      "size": 1029972,
+      "tree": "darwin.x64.0"
+    },
+    "linux/arm64": {
+      "sha256": "52a012f429e6a317610a3564e0cc648a379ae90416ebfd6cc761ee90a2046459",
+      "size": 711148,
+      "tree": "linux.arm64.0"
+    },
+    "linux/x64": {
+      "sha256": "c07d79d431b9f6b421e6c68190d886a8587ad91fb6dcbe3b97abae6222c18978",
+      "size": 772064,
+      "tree": "linux.x64.0"
+    },
+    "win/x64": {
+      "sha256": "e66c39fd96abe2a713895834cf692c423916eb5a2b3c95ded169bdff509be509",
+      "size": 1076916,
+      "tree": "win.x64.0"
+    }
+  }
+}

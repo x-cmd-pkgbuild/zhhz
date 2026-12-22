@@ -1,0 +1,25 @@
+{
+  "name": "zhhz",
+  "version": "1.0.0-dev",
+  "abi": 1,
+  "core": { "name": "x_zhhz", "abi": 1 },
+  "upstream": {
+    "name": "zhhz",
+    "version": "0.8.2",
+    "url": "https://github.com/ljh-sh/zhhz"
+  },
+  "primary": "convert",
+  "slots": [
+    {
+      "name": "convert",
+      "in": "text",
+      "out": "text",
+      "params": [ { "name": "config", "shape": "text" } ]
+    },
+    {
+      "name": "detect",
+      "in": "text",
+      "out": "text"
+    }
+  ]
+}

@@ -1,0 +1,849 @@
+{
+  "name": "zhhz",
+  "version": "1.0.0-dev",
+  "homepage": "https://github.com/ljh-sh/zhhz",
+  "license": "Apache-2.0 OR MIT",
+  "source": {
+    "repack-official": [
+      "https://github.com/x-cmd-pkgbuild/resvg/releases"
+    ]
+  },
+  "gh_url": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v%{semantic_version}",
+  "download_file_ext": "tar.xz",
+  "zipname": "%{tree}.%{download_file_ext}",
+  "unpack": "folder",
+  "url": {
+    "internet": "%{gh_url}/%{zipname}",
+    "cn": "%{gh_url}/%{zipname}"
+  },
+  "path": {
+    "bin": "bin",
+    "lib": "lib",
+    "include": "include",
+    "lib.shell": "lib.shell",
+    "lib.sqlite": "lib.sqlite",
+    "lib.duckdb": "lib.duckdb",
+    "lib.python": "lib.python",
+    "lib.node": "lib.node",
+    "lib.lua": "lib.lua"
+  },
+  "_build": "0",
+  "tree": "%{os}.%{arch}.%{_build}",
+  "rule": {
+    "/*": {
+      "version": "1.0.0-dev"
+    },
+    "*/win/x64": {
+      "bin_suffix": ".exe"
+    }
+  },
+  "abi": 1,
+  "core": {
+    "name": "x_zhhz",
+    "abi": 1
+  },
+  "upstream": {
+    "name": "zhhz",
+    "version": "0.8.2",
+    "url": "https://github.com/ljh-sh/zhhz"
+  },
+  "slots": [
+    {
+      "name": "convert",
+      "in": "text",
+      "out": "text",
+      "params": [
+        {
+          "name": "config",
+          "shape": "text"
+        }
+      ]
+    },
+    {
+      "name": "detect",
+      "in": "text",
+      "out": "text"
+    }
+  ],
+  "entry": {
+    "shell": {
+      "symbol": "%{name}_struct + setup_/features_/enables_/boot_/cleanup_/finish_"
+    },
+    "sqlite": {
+      "symbol": "sqlite3_extension_init"
+    },
+    "duckdb": {
+      "symbol": "%{filebase}_init_c_api"
+    },
+    "python": {
+      "symbol": "PyInit_%{name}"
+    },
+    "node": {
+      "symbol": "napi_register_module_v1"
+    },
+    "lua": {
+      "symbol": "luaopen_%{name}"
+    }
+  },
+  "artifacts": [
+    {
+      "role": "doc",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "README.md",
+      "sha256": "f1e2a42faac7508682375558381ce75cfdd9314e410f5ce1236d4bf9575dd37a",
+      "size": 2241
+    },
+    {
+      "role": "cli",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "bin/zhhz",
+      "sha256": "2a495d05fb03ad1fc0428c065700c1f2388756d7afccdab464b8b0f4e4089626",
+      "size": 1821488
+    },
+    {
+      "role": "header",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "include/xpkg.h",
+      "sha256": "8c9162c3244826fbd68822d93adc654f451b62f162cbeb8968be8b4782afd57b",
+      "size": 3641
+    },
+    {
+      "role": "core",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib/libx_zhhz.dylib",
+      "sha256": "310cd5f582a300bb857dfd28b2cb89650cfc97f6bec3be251eaee6ceeb4112c0",
+      "size": 50392
+    },
+    {
+      "role": "upstream-lib",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib/libzhhz.dylib",
+      "sha256": "3e71f96cc1469f2ba1e884eb1097bf4906ec201865efe746815f6c453d2b8e69",
+      "size": 2879520
+    },
+    {
+      "role": "host-shim",
+      "host": "duckdb",
+      "abi": "capi",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.duckdb/zhhz.duckdb_extension",
+      "sha256": "94e7770fe141deb096d40cb0d2863ed478fce667365ca9d616321163eba2cfce",
+      "size": 52520
+    },
+    {
+      "role": "host-shim",
+      "host": "lua",
+      "abi": "lua",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.lua/zhhz.so",
+      "sha256": "b2813c6008cf234a62f27463fe0ea20d8edd181028f480bc463f475450ac8b9a",
+      "size": 52392
+    },
+    {
+      "role": "host-shim",
+      "host": "node",
+      "abi": "napi",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.node/zhhz.node",
+      "sha256": "67bf23b9f6a69819f360e39bb1542a378486bdeef84f0bd8cff1213329953ec9",
+      "size": 52216
+    },
+    {
+      "role": "host-shim",
+      "host": "python",
+      "abi": "abi3",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.python/zhhz.abi3.so",
+      "sha256": "729b652787ce250aa0765d31b525681617d7c2e65656f155092989efc5d9c48a",
+      "size": 52192
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.shell/zhhz.bundle",
+      "sha256": "531336264596ec7d9710d0d87c1d6e1d0293629167c3d44cd8d7d9fc6ab05f35",
+      "size": 52840
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.shell/zhhz.so",
+      "sha256": "531336264596ec7d9710d0d87c1d6e1d0293629167c3d44cd8d7d9fc6ab05f35",
+      "size": 52840
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.dylib",
+      "sha256": "8f3886b300f8c1c5353886fc2e41554c48fc6640a0adec19c074f0741c27ee4f",
+      "size": 51936
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "darwin",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.so",
+      "sha256": "9cbdfa4c6dd11e87227c71013dddd95ac420ffc66a81c24f97bfc51b0e6685ee",
+      "size": 10424,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "doc",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "README.md",
+      "sha256": "f1e2a42faac7508682375558381ce75cfdd9314e410f5ce1236d4bf9575dd37a",
+      "size": 2241
+    },
+    {
+      "role": "cli",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "bin/zhhz",
+      "sha256": "c27f80bc9fe00f72cf6338e7a34aba408bb2434e944eab3bfecc3af4a22969c4",
+      "size": 1836312
+    },
+    {
+      "role": "header",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "include/xpkg.h",
+      "sha256": "8c9162c3244826fbd68822d93adc654f451b62f162cbeb8968be8b4782afd57b",
+      "size": 3641
+    },
+    {
+      "role": "core",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib/libx_zhhz.dylib",
+      "sha256": "092682449cbdcf1d31ed1c42018f41022f93feb116dc5e43b6a11529e984b035",
+      "size": 17206
+    },
+    {
+      "role": "upstream-lib",
+      "host": "*",
+      "abi": "*",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib/libzhhz.dylib",
+      "sha256": "0cc88043522f2a475bc50ba0f43f10371f349e75b574570a4747284e4895612d",
+      "size": 2862104
+    },
+    {
+      "role": "host-shim",
+      "host": "duckdb",
+      "abi": "capi",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.duckdb/zhhz.duckdb_extension",
+      "sha256": "5d00db82436eaa4822d7d0a13f611180be99a83e2010fdacd2b6f75a36ad8dc2",
+      "size": 23013
+    },
+    {
+      "role": "host-shim",
+      "host": "lua",
+      "abi": "lua",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.lua/zhhz.so",
+      "sha256": "b59a5f1642a9f0c8dcb695436a3ab87419695a65bb849ce3adfa11fdbe6d5a8a",
+      "size": 22726
+    },
+    {
+      "role": "host-shim",
+      "host": "node",
+      "abi": "napi",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.node/zhhz.node",
+      "sha256": "607dd2573157b50c0e2634101dfcd253abbc6a17510b5b44000b75acf77ca2b6",
+      "size": 26880
+    },
+    {
+      "role": "host-shim",
+      "host": "python",
+      "abi": "abi3",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.python/zhhz.abi3.so",
+      "sha256": "7a5b59570dc601fb4c11693307ff2d6a90fe9fa7259bc13148a7930b2d7567f5",
+      "size": 22687
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.shell/zhhz.bundle",
+      "sha256": "e23a7b452a42b867a1526fc0a63075d9f1a04a64517ae7f33a12532ce3d10b64",
+      "size": 23289
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.shell/zhhz.so",
+      "sha256": "e23a7b452a42b867a1526fc0a63075d9f1a04a64517ae7f33a12532ce3d10b64",
+      "size": 23289
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.dylib",
+      "sha256": "0425f9b92ee3825cc043ef738a307ae86aed068de4dad76b19de52c52577f254",
+      "size": 22455
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "darwin",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.so",
+      "sha256": "9cbdfa4c6dd11e87227c71013dddd95ac420ffc66a81c24f97bfc51b0e6685ee",
+      "size": 10424,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "doc",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "README.md",
+      "sha256": "f1e2a42faac7508682375558381ce75cfdd9314e410f5ce1236d4bf9575dd37a",
+      "size": 2241
+    },
+    {
+      "role": "cli",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "bin/zhhz",
+      "sha256": "11f035e348cfe70d88407d1482ee623bf5cf51c49534548e8b40bde1b7fe6069",
+      "size": 1829760,
+      "glibc_required": "2.30"
+    },
+    {
+      "role": "header",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "include/xpkg.h",
+      "sha256": "8c9162c3244826fbd68822d93adc654f451b62f162cbeb8968be8b4782afd57b",
+      "size": 3641
+    },
+    {
+      "role": "core",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib/libx_zhhz.so",
+      "sha256": "6bbc4eff1d05e6fa35ed7d86baf100bd7a77993aa947662ff9e69d0e8063045c",
+      "size": 4672,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "upstream-lib",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib/libzhhz.so",
+      "sha256": "791d5459ba3117730402794f93f2333c05554923db8d30272fc8036454501f72",
+      "size": 1751040,
+      "glibc_required": "2.30"
+    },
+    {
+      "role": "host-shim",
+      "host": "duckdb",
+      "abi": "capi",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.duckdb/zhhz.duckdb_extension",
+      "sha256": "36a4540c94ff9742d6bfc10b6b2e8ffd17b9c10a0b2309480af7377b382a7507",
+      "size": 11680,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "host-shim",
+      "host": "lua",
+      "abi": "lua",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.lua/zhhz.so",
+      "sha256": "03141deff109da3f1d7e8a6ba9d34c5f9ee2290c707e58c53a9f026e9eb61a80",
+      "size": 10536,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "host-shim",
+      "host": "node",
+      "abi": "napi",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.node/zhhz.node",
+      "sha256": "e4ed0cfdbe907d55070e9a042ad809913b22a0331a18a0d23addf194b54a8ced",
+      "size": 12088,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "host-shim",
+      "host": "python",
+      "abi": "abi3",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.python/zhhz.abi3.so",
+      "sha256": "e2aa89aa454d9caa38f0a2fa1de3de14f92b9de68d8dc83aba5117ed548fd104",
+      "size": 11088,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.shell/zhhz.so",
+      "sha256": "09e2969320d9eb4db0d852a19ee241a15aba004b5d90ffc306352b5cc93102b6",
+      "size": 12048,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.dylib",
+      "sha256": "0425f9b92ee3825cc043ef738a307ae86aed068de4dad76b19de52c52577f254",
+      "size": 22455
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "linux",
+      "arch": "arm64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.so",
+      "sha256": "6b3f7b79421215f8b4bcf972c55dc89b9353619fb4308526a93398fbe141e4b4",
+      "size": 10392,
+      "glibc_required": "2.17"
+    },
+    {
+      "role": "doc",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "README.md",
+      "sha256": "f1e2a42faac7508682375558381ce75cfdd9314e410f5ce1236d4bf9575dd37a",
+      "size": 2241
+    },
+    {
+      "role": "cli",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "bin/zhhz",
+      "sha256": "a3c5d20b530d05250c85216a024cb44e3e875b0fdddf1a9402d9b0392ecee290",
+      "size": 1888280,
+      "glibc_required": "2.30"
+    },
+    {
+      "role": "header",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "include/xpkg.h",
+      "sha256": "8c9162c3244826fbd68822d93adc654f451b62f162cbeb8968be8b4782afd57b",
+      "size": 3641
+    },
+    {
+      "role": "core",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib/libx_zhhz.so",
+      "sha256": "4606c6832d65a30593f3617bda4d25f9550ff9dcbd66deae7c3cd7ab1382e330",
+      "size": 4624,
+      "glibc_required": "2.14"
+    },
+    {
+      "role": "upstream-lib",
+      "host": "*",
+      "abi": "*",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib/libzhhz.so",
+      "sha256": "6da09da95c66dd74c7b6b75be0166a081c1b44f2203097bf3f72f0f1a184a228",
+      "size": 1796896,
+      "glibc_required": "2.30"
+    },
+    {
+      "role": "host-shim",
+      "host": "duckdb",
+      "abi": "capi",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.duckdb/zhhz.duckdb_extension",
+      "sha256": "5edde6d042dea6ac50b58b50b544c7b495897ebe7bea87f33de6858199191bc5",
+      "size": 11720,
+      "glibc_required": "2.14"
+    },
+    {
+      "role": "host-shim",
+      "host": "lua",
+      "abi": "lua",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.lua/zhhz.so",
+      "sha256": "158ecf307735b10e0e666b68bf71e490241b2837763248f4f2a58b51546ced41",
+      "size": 10680,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "node",
+      "abi": "napi",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.node/zhhz.node",
+      "sha256": "e180df94ea3984ead2ef1990422e257d17ce0698015cb5551ba8aa1e1b89c009",
+      "size": 12152,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "python",
+      "abi": "abi3",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.python/zhhz.abi3.so",
+      "sha256": "382944988fe6593cb74ed9bcff6d756fb66076b8d86730524687c717ba210730",
+      "size": 11240,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.shell/zhhz.so",
+      "sha256": "9c8d703fef796d5a6b015936c398b6061656102f12c81e866ab8c042782a83c6",
+      "size": 12176,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.dylib",
+      "sha256": "0425f9b92ee3825cc043ef738a307ae86aed068de4dad76b19de52c52577f254",
+      "size": 22455
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "linux",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.so",
+      "sha256": "9cbdfa4c6dd11e87227c71013dddd95ac420ffc66a81c24f97bfc51b0e6685ee",
+      "size": 10424,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "doc",
+      "host": "*",
+      "abi": "*",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "README.md",
+      "sha256": "f1e2a42faac7508682375558381ce75cfdd9314e410f5ce1236d4bf9575dd37a",
+      "size": 2241
+    },
+    {
+      "role": "cli",
+      "host": "*",
+      "abi": "*",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "bin/zhhz.exe",
+      "sha256": "36bcfa1f1767fae3250d19a6752ed74bcbd4cffe3d58642c1c6f839b2397b2c2",
+      "size": 1905664
+    },
+    {
+      "role": "header",
+      "host": "*",
+      "abi": "*",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "include/xpkg.h",
+      "sha256": "8c9162c3244826fbd68822d93adc654f451b62f162cbeb8968be8b4782afd57b",
+      "size": 3641
+    },
+    {
+      "role": "core",
+      "host": "*",
+      "abi": "*",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib/x_zhhz.dll",
+      "sha256": "56dd77d9809fa85718a125b8bf56393bce2b3dec68fd02771eeeb4ef57cb76f6",
+      "size": 56832
+    },
+    {
+      "role": "upstream-lib",
+      "host": "*",
+      "abi": "*",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib/zhhz.dll",
+      "sha256": "e5d717e25b0be4ebb959d01027c56b828e29dd1d7b2e684be3e6ba186a64d766",
+      "size": 2779648
+    },
+    {
+      "role": "host-shim",
+      "host": "duckdb",
+      "abi": "capi",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.duckdb/zhhz.duckdb_extension",
+      "sha256": "4b7be2a8011b52cc4c7f8349861481425d06914edad97616e5da1a8b44518c2f",
+      "size": 81408
+    },
+    {
+      "role": "host-shim",
+      "host": "lua",
+      "abi": "lua",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.lua/zhhz.so",
+      "sha256": "158ecf307735b10e0e666b68bf71e490241b2837763248f4f2a58b51546ced41",
+      "size": 10680,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "node",
+      "abi": "napi",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.node/zhhz.node",
+      "sha256": "58d207f579b6a0187def28795bf0ae6c688e2bcc09aec0e3db756feaaa26cbe7",
+      "size": 81920
+    },
+    {
+      "role": "host-shim",
+      "host": "python",
+      "abi": "abi3",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.python/zhhz.abi3.so",
+      "sha256": "382944988fe6593cb74ed9bcff6d756fb66076b8d86730524687c717ba210730",
+      "size": 11240,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "python",
+      "abi": "abi3",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.python/zhhz.pyd",
+      "sha256": "cde0d40ee06fb33c99650371c5d8b85f6d0f1f90180f99d6ff3ad1f28f227c87",
+      "size": 80384
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.shell/zhhz.dll",
+      "sha256": "54fdb7c48a2f45a6e48224bc3300d70b6a64b9dcd06e7bc368cfadeaa74d4d31",
+      "size": 78848
+    },
+    {
+      "role": "host-shim",
+      "host": "shell",
+      "abi": "bash+zsh",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.shell/zhhz.so",
+      "sha256": "9c8d703fef796d5a6b015936c398b6061656102f12c81e866ab8c042782a83c6",
+      "size": 12176,
+      "glibc_required": "2.3"
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.dll",
+      "sha256": "f12180c8a19c9f680daa8823513bd3d351b87afd1333a68ac9e29ddae88d82cb",
+      "size": 79360
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.dylib",
+      "sha256": "0425f9b92ee3825cc043ef738a307ae86aed068de4dad76b19de52c52577f254",
+      "size": 22455
+    },
+    {
+      "role": "host-shim",
+      "host": "sqlite",
+      "abi": "sqlite",
+      "os": "win",
+      "arch": "x64",
+      "build": "0",
+      "path": "lib.sqlite/x-zhhz.so",
+      "sha256": "9cbdfa4c6dd11e87227c71013dddd95ac420ffc66a81c24f97bfc51b0e6685ee",
+      "size": 10424,
+      "glibc_required": "2.3"
+    }
+  ],
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "zig": "0.17.1",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "node_headers": "v22.24.0"
+  },
+  "libc": {
+    "darwin": {
+      "system": "glibc",
+      "required": "2.3"
+    },
+    "linux": {
+      "system": "glibc",
+      "required": "2.30"
+    },
+    "win": {
+      "system": "glibc",
+      "required": "2.3"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# 构建产物（编出来的，不进仓）
+/1.0.0-dev/out/
+/1.0.0-dev/dist/
+/1.0.0-dev/glue/
+
+# 上游源码的 cargo 产物（编出来的）
+/1.0.0-dev/sourcecode/target/
+
+# 生成的胶水（由 gen_glue.py 生成）

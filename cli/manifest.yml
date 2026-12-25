@@ -8,7 +8,7 @@ releases:
   assets:
     darwin.arm64.any:
       file: zhhz-aarch64-apple-darwin.tar.xz
-      sha256: bbin40bca6be75edfe5112ff3d1bf2de917d9e6c9c3bb66f005f96bc8ff622a5
+      sha256: bb27740bca6be75edfe5112ff3d1bf2de917d9e6c9c3bb66f005f96bc8ff622a5
     darwin.x64.any:
       file: zhhz-x86_64-apple-darwin.tar.xz
       sha256: 8b41510fe6d49b8cc359481642401a08e2e70b4a2b16858fb77e163cd58cecdc

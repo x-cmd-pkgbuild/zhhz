@@ -87,5 +87,6 @@ jobs:
           set -e
           TAG="$PKGNAME-$VERSION"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1             || gh release create "$TAG" --repo "$GITHUB_REPOSITORY"                  --title "$PKGNAME $TAG" --notes "由 build workflow 生成"
-          gh release upload "$TAG" cli/out/* --repo "$GITHUB_REPOSITORY" --clobber
+          # 只传文件（cli/out 里有空目录 ⇒ 传目录会报 "is a directory"）
+          find cli/out -maxdepth 1 -type f -print0             | xargs -0 gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber
           echo "已发布 $TAG"

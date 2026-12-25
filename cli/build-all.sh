@@ -7,6 +7,12 @@
 # 包在这里是**不签名**的 —— 私钥只在有钥匙的生态仓的 CI 里（搬不动）。
 set -eu
 HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+# 位置参数当作版本（build-cli-packages.sh 只认 --version）
+set -- "$@"
+case "${1:-}" in
+    ""|--*) ;;
+    *) set -- --version "$1" "${2:-}" ;;
+esac
 exec sh "$HERE/tools/build-cli-packages.sh" \
     --name zhhz \
     --manifest "$HERE/manifest.yml" \

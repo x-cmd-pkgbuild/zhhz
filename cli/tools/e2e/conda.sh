@@ -23,9 +23,16 @@ apt-get install -y -qq -o Acquire::Retries=5 curl ca-certificates python3 python
 pip3 install -q --break-system-packages zstandard >/dev/null 2>&1 || true
 
 # 客户端：pixi（conda / mamba / micromamba 与它同一套频道协议）
+#
+# **架构要对**：容器是 arm64（qemu）但下了 x86_64 的 pixi ⇒ pixi 以为自己在
+# linux-64 ⇒ 只看 linux-64 那个 subdir ⇒ "No candidates were found"
+case "$(uname -m)" in
+    aarch64) PIXI_ARCH=aarch64 ;;
+    *)       PIXI_ARCH=x86_64 ;;
+esac
 cd /tmp
 curl -fsSL -o pixi.tar.gz \
-    https://github.com/prefix-dev/pixi/releases/latest/download/pixi-x86_64-unknown-linux-musl.tar.gz
+    "https://github.com/prefix-dev/pixi/releases/latest/download/pixi-${PIXI_ARCH}-unknown-linux-musl.tar.gz"
 tar xzf pixi.tar.gz
 install -m 0755 pixi /usr/local/bin/pixi
 

@@ -71,7 +71,12 @@ gpg --batch --yes -u "$FPR" --armor --detach-sign -o dists/stable/Release.gpg di
 
 # 4. 起本地 http
 (python3 -m http.server 8000 >/tmp/http.log 2>&1 &)
-sleep 2
+# 等本地服务真的起来了（qemu 下可能慢；不等 ⇒ 客户端读到空索引）
+for i in $(seq 1 60); do
+    if curl -fsS -o /dev/null "http://127.0.0.1:8000/dists/stable/Release"; then break; fi
+    sleep 1
+done
+
 
 # 5. 客户端：验签的源（signed-by，不许 trusted=yes）
 install -d -m 0755 /etc/apt/keyrings

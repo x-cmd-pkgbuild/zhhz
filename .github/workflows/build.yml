@@ -1,0 +1,78 @@
+# 造包 + 自测 + 发 release。
+#
+# 闸门：**自测不过就不发**。自测是"造出来的包装上、跑起来、输出对"，
+# 五个生态各一个干净容器（见 cli/tools/e2e/）。
+#
+# 触发：workflow_dispatch（指定版本）；push 只跑不发布（防手滑）。
+name: build
+
+on:
+  push:
+    paths:
+      - 'cli/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '要造的版本（留空 = 用 manifest 里的最新版）'
+        required: false
+        default: ''
+      publish:
+        description: '发 release（只发这一次的产物）'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 注册 qemu（arm64 容器要它；runner 默认不带 binfmt）
+        run: |
+          sudo docker run --privileged --rm tonistiigi/binfmt --install arm64
+
+      - name: 预拉镜像（公共 registry 限流是常事 ⇒ 重试）
+        run: |
+          set -e
+          # Docker Hub 的匿名拉取有额度（runner 的出口 IP 共享 ⇒ 常被限流）
+          # ⇒ 优先用不限流的源
+          for img in mirror.gcr.io/library/debian:12 \
+                     quay.io/fedora/fedora:41 \
+                     mirror.gcr.io/library/alpine:latest \
+                     quay.io/archlinux/archlinux:latest \
+                     public.ecr.aws/docker/library/debian:12 \
+                     public.ecr.aws/docker/library/alpine:latest; do
+            for i in 1 2 3 4 5; do
+              if docker pull "$img"; then break; fi
+              echo "拉 $img 失败（第 $i 次）"; sleep $((i * 10))
+            done
+          done
+
+      - name: 造包 + 自测
+        run: |
+          set -e
+          if [ -n "${{ inputs.version }}" ]; then
+            sh cli/build-all.sh "${{ inputs.version }}"
+          else
+            sh cli/build-all.sh
+          fi
+
+      - name: 发 release
+        if: ${{ inputs.publish == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -e
+          TAG="zhhz-${{ VERSION:-$(python3 -c "import yaml;print(yaml.safe_load(open('cli/manifest.yml'))['releases'][0]['version'])")}}"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+                 --title "zhhz $TAG" --notes "由 build workflow 生成"
+          gh release upload "$TAG" cli/out/* --repo "$GITHUB_REPOSITORY" --clobber
+          echo "已发布 $TAG"

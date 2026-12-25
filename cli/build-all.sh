@@ -11,7 +11,13 @@ HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 set -- "$@"
 case "${1:-}" in
     ""|--*) ;;
-    *) set -- --version "$1" "${2:-}" ;;
+    *)
+        if [ $# -ge 2 ]; then
+            set -- --version "$1" "$2"
+        else
+            set -- --version "$1"
+        fi
+        ;;
 esac
 exec sh "$HERE/tools/build-cli-packages.sh" \
     --name zhhz \

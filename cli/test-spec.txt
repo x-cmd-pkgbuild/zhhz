@@ -6,4 +6,4 @@
 # 所以这里断言**稳定的东西**：帮助里的标题、转换的结果。
 zhhz --help	re:self-contained Simplified/Traditional Chinese converter
 zhhz --help	re:USAGE:
-zhhz --from cn-s --to cn-tw	簡體中文
+printf '简体中文\n' | zhhz --from cn-s --to cn-tw	簡體中文

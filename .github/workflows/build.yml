@@ -63,16 +63,29 @@ jobs:
             sh cli/build-all.sh
           fi
 
+      - name: 定版本与包名
+        id: meta
+        run: |
+          set -e
+          # 注意：GitHub 的表达式里不能塞 $(...) ⇒ 先算好再传
+          if [ -n "${{ inputs.version }}" ]; then
+            ver="${{ inputs.version }}"
+          else
+            ver="$(python3 -c "import yaml;print(yaml.safe_load(open('cli/manifest.yml'))['releases'][0]['version'])")"
+          fi
+          name="$(python3 -c "import yaml;print(yaml.safe_load(open('cli/manifest.yml'))['name'])")"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
       - name: 发 release
         if: ${{ inputs.publish == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PKGNAME: ${{ steps.meta.outputs.name }}
         run: |
           set -e
-          TAG="zhhz-${{ VERSION:-$(python3 -c "import yaml;print(yaml.safe_load(open('cli/manifest.yml'))['releases'][0]['version'])")}}"
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
-                 --title "zhhz $TAG" --notes "由 build workflow 生成"
+          TAG="$PKGNAME-$VERSION"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1             || gh release create "$TAG" --repo "$GITHUB_REPOSITORY"                  --title "$PKGNAME $TAG" --notes "由 build workflow 生成"
           gh release upload "$TAG" cli/out/* --repo "$GITHUB_REPOSITORY" --clobber
           echo "已发布 $TAG"

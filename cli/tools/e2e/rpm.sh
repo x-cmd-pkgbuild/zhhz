@@ -33,7 +33,12 @@ gpg --batch --yes -u "$FPR" --armor --detach-sign -o repodata/repomd.xml.asc rep
 
 # 4. 起本地 http
 (python3 -m http.server 8000 >/tmp/http.log 2>&1 &)
-sleep 2
+# 等本地服务真的起来了（qemu 下可能慢；不等 ⇒ 客户端读到空索引）
+for i in $(seq 1 60); do
+    if curl -fsS -o /dev/null "http://127.0.0.1:8000/repodata/repomd.xml"; then break; fi
+    sleep 1
+done
+
 
 # 5. 客户端：gpgcheck=1 + repo_gpgcheck=1（两处都要真验）
 cat > /etc/yum.repos.d/x-cmd-test.repo <<REPO

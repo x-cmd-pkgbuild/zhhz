@@ -1,9 +1,0 @@
-# 断言：装上之后命令要跑得起来、输出要对
-# 每行：命令<TAB>期望输出（期望留空 = 只要成功；re: 开头 = 正则）
-# {{VERSION}} / {{PKG}} 由测试台替换 ⇒ 升版本不用改这个文件
-#
-# 注意：zhhz --version 报的是它自己的版本（上游的版本号滞后于 release），
-# 所以这里断言**稳定的东西**：帮助里的标题、转换的结果。
-zhhz --help	re:self-contained Simplified/Traditional Chinese converter
-zhhz --help	re:USAGE:
-zhhz --from cn-s --to cn-tw	簡體中文

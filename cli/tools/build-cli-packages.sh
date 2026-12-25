@@ -140,6 +140,7 @@ docker run --rm --platform linux/amd64 \
         apt-get install -y -qq binutils xz-utils curl >/dev/null 2>&1
         sh /tools/build-cli-deb.sh '"$NAME"' '"$VERSION"' amd64 "file:///w/assets/'"$ASSET_DEB_AMD64"'" "'"$SHA_DEB_AMD64"'" /out "'"$DESC"'"
         sh /tools/build-cli-deb.sh '"$NAME"' '"$VERSION"' arm64 "file:///w/assets/'"$ASSET_DEB_ARM64"'" "'"$SHA_DEB_ARM64"'" /out "'"$DESC"'"
+        chmod 644 /out/* 2>/dev/null || true
     '
 fi
 
@@ -156,6 +157,7 @@ docker run --rm --platform linux/arm64 \
     "$RPM_IMG" sh -c '
         dnf install -y -q rpm-build curl >/dev/null 2>&1
         sh /tools/build-cli-rpm.sh '"$NAME"' '"$VERSION"' aarch64 "file:///w/assets/'"$ASSET_RPM_AARCH64"'" "'"$SHA_RPM_AARCH64"'" /out "'"$DESC"'"
+        chmod 644 /out/* 2>/dev/null || true
     '
 fi
 
@@ -174,6 +176,7 @@ docker run --rm --platform linux/arm64 \
         apk add --no-cache abuild bash curl xz openssl build-base >/dev/null 2>&1
         export WORK=/tmp/abuild; mkdir -p "$WORK"
         sh /tools/build-apk.sh '"$NAME"' '"$VERSION"' aarch64 "file:///w/assets/'"$ASSET_APK_AARCH64"'" "'"$SHA_APK_AARCH64"'" /out
+        chmod 644 /out/* 2>/dev/null || true
     '
 fi
 
@@ -184,6 +187,7 @@ docker run --rm --platform linux/amd64 \
     "$PAC_IMG" sh -c '
         export WORK=/tmp/pacwork; mkdir -p "$WORK"
         sh /tools/build-pkg.sh '"$NAME"' '"$VERSION"' x86_64 "file:///w/assets/'"$ASSET_PAC_X86_64"'" "'"$SHA_PAC_X86_64"'" /out '"$NAME"'
+        chmod 644 /out/* 2>/dev/null || true
     '
 fi
 

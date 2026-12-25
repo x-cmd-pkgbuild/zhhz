@@ -35,7 +35,12 @@ apk adbsign --allow-untrusted --sign-key /tmp/key.rsa "$arch/APKINDEX.tar.gz"
 
 # 4. 起本地 http
 (python3 -m http.server 8000 >/tmp/http.log 2>&1 &)
-sleep 2
+# 等本地服务真的起来了（qemu 下可能慢；不等 ⇒ 客户端读到空索引）
+for i in $(seq 1 60); do
+    if curl -fsS -o /dev/null "http://127.0.0.1:8000/x86_64/APKINDEX.tar.gz"; then break; fi
+    sleep 1
+done
+
 
 # 5. 客户端：索引已签名 ⇒ 不加 --allow-untrusted
 echo "http://127.0.0.1:8000/" > /etc/apk/repositories

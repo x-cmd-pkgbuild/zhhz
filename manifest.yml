@@ -1,0 +1,29 @@
+name: zhhz
+summary: 简繁转换（纯 Rust 的 OpenCC 复刻）
+license: MIT
+homepage: https://github.com/ljh-sh/zhhz
+releases:
+- version: 0.8.4
+  build: '0'
+  assets:
+    darwin.arm64.any:
+      file: zhhz-aarch64-apple-darwin.tar.xz
+      sha256: b27740bca6be75edfe5112ff3d1bf2de917d9e6c9c3bb66f005f96bc8ff622a5
+    darwin.x64.any:
+      file: zhhz-x86_64-apple-darwin.tar.xz
+      sha256: 8b41510fe6d49b8cc359481642401a08e2e70b4a2b16858fb77e163cd58cecdc
+    linux.arm64.gnu:
+      file: zhhz-aarch64-unknown-linux-gnu.tar.xz
+      sha256: e85c427a3d626a119749bbcbe76c6137730f2f6ecf73ad5f6f114672a79ee960
+    linux.arm64.musl:
+      file: zhhz-aarch64-unknown-linux-musl.tar.xz
+      sha256: ab7902f523bfeb2f01c045b3f6d155ac38f7b6f8bcd87724c3efb14052b7b700
+    linux.x64.gnu:
+      file: zhhz-x86_64-unknown-linux-gnu.tar.xz
+      sha256: a6cfad828d4bd5c763f386c1588b73db51bd6579d0bb4f3a3fb4c787e619dd89
+    linux.x64.musl:
+      file: zhhz-x86_64-unknown-linux-musl.tar.xz
+      sha256: f935739b5c3f090595db0886ce15ea54ad0a6434b5b2a8e935bd55b2dcd7bcfd
+    win.x64.any:
+      file: zhhz-x86_64-pc-windows-gnu.tar.xz
+      sha256: 87cb46789fbc45a8a5d8de97d2e42498573b37d2542bde4bf283bb8164396310

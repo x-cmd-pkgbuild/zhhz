@@ -28,10 +28,13 @@ for f in *.pkg.tar.zst; do
 done
 
 # 3. 建 db 并签名
-repo-add "$PKG.db.tar.gz" *.pkg.tar.zst >/dev/null
-rm -f "$PKG.db"
-cp "$PKG.db.tar.gz" "$PKG.db"
-gpg --batch --yes -u "$FPR" --armor --detach-sign -o "$PKG.db.sig" "$PKG.db"
+#    db 的文件名要跟 pacman.conf 里的 **repo 名**一致（[x-cmd-test] ⇒ x-cmd-test.db）
+#    —— 客户端按 "<repo>.db" 去找，对不上就是 404
+DB=x-cmd-test
+repo-add "$DB.db.tar.gz" *.pkg.tar.zst >/dev/null
+rm -f "$DB.db"
+cp "$DB.db.tar.gz" "$DB.db"
+gpg --batch --yes -u "$FPR" --armor --detach-sign -o "$DB.db.sig" "$DB.db"
 
 # 4. 起本地 http
 (python3 -m http.server 8000 >/tmp/http.log 2>&1 &)
